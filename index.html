@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Welcome to The Hell — Software Engineer</title>
+<meta name="description" content="Personal portfolio — software engineer." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #0b0b0d;
+    --bg-panel: #131116;
+    --ember: #ff5a36;
+    --ember-soft: #ff8a5c;
+    --ember-dim: #5a2416;
+    --text: #ece7e2;
+    --text-muted: #857f88;
+    --line: #232025;
+    --radius: 2px;
+  }
+  *{ box-sizing: border-box; }
+  html{ scroll-behavior: smooth; }
+  body{
+    margin:0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  a{ color: inherit; }
+
+  /* ---------- Nav ---------- */
+  nav{
+    position: fixed; top:0; left:0; right:0; z-index: 50;
+    display:flex; align-items:center; justify-content:space-between;
+    padding: 24px 48px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 13px;
+    letter-spacing: 0.05em;
+    background: linear-gradient(to bottom, rgba(11,11,13,0.9), transparent);
+  }
+  .logo{ font-weight:500; color: var(--text); }
+  .logo span{ color: var(--ember); }
+  nav ul{ list-style:none; display:flex; gap:32px; margin:0; padding:0; }
+  nav a{ text-decoration:none; color: var(--text-muted); transition: color .2s ease; }
+  nav a:hover{ color: var(--ember-soft); }
+
+  /* ---------- Hero ---------- */
+  .hero{
+    position: relative;
+    min-height: 100vh;
+    display:flex; align-items:center;
+    padding: 0 48px;
+  }
+  #scene-canvas{
+    position:absolute; inset:0; width:100%; height:100%;
+    z-index:0;
+  }
+  .hero-content{
+    position: relative; z-index: 2;
+    max-width: 640px;
+    pointer-events: none;
+  }
+  .eyebrow{
+    font-family:'IBM Plex Mono', monospace;
+    color: var(--ember-soft);
+    font-size: 13px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin: 0 0 18px 0;
+  }
+  .eyebrow::before{ content: "// "; color: var(--ember-dim); }
+  h1{
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 700;
+    font-size: clamp(2.6rem, 6vw, 4.6rem);
+    line-height: 1.02;
+    letter-spacing: -0.02em;
+    margin: 0 0 24px 0;
+    text-transform: uppercase;
+  }
+  h1 .fade{ color: var(--text-muted); }
+  .hero p.lede{
+    font-size: 1.05rem;
+    line-height: 1.6;
+    color: var(--text-muted);
+    max-width: 480px;
+    margin: 0 0 36px 0;
+  }
+  .hero-actions{ display:flex; gap:16px; pointer-events:auto; }
+  .btn{
+    font-family:'IBM Plex Mono', monospace;
+    font-size: 13px;
+    padding: 14px 26px;
+    border-radius: var(--radius);
+    text-decoration:none;
+    letter-spacing:0.03em;
+    display:inline-flex; align-items:center; gap:8px;
+    transition: all .2s ease;
+    border: 1px solid var(--line);
+  }
+  .btn-primary{ background: var(--ember); color: #140a06; border-color: var(--ember); font-weight:500; }
+  .btn-primary:hover{ background: var(--ember-soft); }
+  .btn-ghost{ color: var(--text); }
+  .btn-ghost:hover{ border-color: var(--ember-dim); color: var(--ember-soft); }
+
+  .scroll-cue{
+    position:absolute; bottom: 40px; left: 48px; z-index:2;
+    font-family:'IBM Plex Mono', monospace; font-size:11px; color: var(--text-muted);
+    display:flex; align-items:center; gap:10px;
+  }
+  .scroll-cue .line{ width:28px; height:1px; background: var(--text-muted); }
+
+  /* ---------- Sections ---------- */
+  section{ padding: 120px 48px; position:relative; max-width: 1180px; margin: 0 auto; }
+  .section-head{ display:flex; align-items:baseline; gap:16px; margin-bottom: 56px; }
+  .section-num{ font-family:'IBM Plex Mono', monospace; color: var(--ember-dim); font-size:13px; }
+  .section-title{
+    font-family:'Space Grotesk', sans-serif; font-size: 1.9rem; font-weight:600;
+    letter-spacing: -0.01em; margin:0; text-transform: uppercase;
+  }
+  .section-rule{ flex:1; height:1px; background: var(--line); }
+
+  /* About */
+  .about-grid{ display:grid; grid-template-columns: 1.2fr 1fr; gap: 64px; align-items:start; }
+  .about-grid p{ font-size:1.05rem; line-height:1.75; color: var(--text-muted); margin: 0 0 18px 0; }
+  .about-grid strong{ color: var(--text); font-weight:500; }
+  .stat-block{ border-left: 1px solid var(--line); padding-left: 24px; }
+  .stat{ margin-bottom: 28px; }
+  .stat .n{ font-family:'Space Grotesk', sans-serif; font-size:2.2rem; color: var(--text); font-weight:600; }
+  .stat .l{ font-family:'IBM Plex Mono', monospace; font-size:12px; color: var(--text-muted); text-transform:uppercase; letter-spacing:0.05em; }
+
+  /* Stack */
+  .stack-grid{ display:flex; flex-wrap:wrap; gap:12px; }
+  .tag{
+    font-family:'IBM Plex Mono', monospace; font-size:13px;
+    padding: 10px 18px; border: 1px solid var(--line); border-radius: var(--radius);
+    color: var(--text-muted); transition: all .2s ease;
+  }
+  .tag:hover{ color: var(--ember-soft); border-color: var(--ember-dim); }
+
+  /* Projects */
+  .project-list{ display:flex; flex-direction:column; }
+  .project{
+    display:grid; grid-template-columns: 80px 1fr auto; gap: 24px; align-items:center;
+    padding: 28px 0; border-bottom: 1px solid var(--line);
+    transition: padding-left .25s ease;
+  }
+  .project:hover{ padding-left: 12px; }
+  .project:first-child{ border-top: 1px solid var(--line); }
+  .project .idx{ font-family:'IBM Plex Mono', monospace; color: var(--ember-dim); font-size: 13px; }
+  .project h3{ font-family:'Space Grotesk', sans-serif; font-size:1.3rem; margin: 0 0 6px 0; font-weight:600; }
+  .project p{ margin:0; color: var(--text-muted); font-size:0.92rem; max-width: 520px; }
+  .project .go{ font-family:'IBM Plex Mono', monospace; font-size:12px; color: var(--text-muted); white-space:nowrap; }
+  .project:hover .go{ color: var(--ember-soft); }
+
+  /* Contact */
+  .contact-wrap{ text-align:left; }
+  .contact-wrap h2{
+    font-family:'Space Grotesk', sans-serif; font-size: clamp(2rem, 5vw, 3.2rem);
+    text-transform:uppercase; line-height:1.1; max-width:720px; margin: 0 0 32px 0;
+  }
+  .contact-links{ display:flex; gap:32px; flex-wrap:wrap; font-family:'IBM Plex Mono', monospace; font-size:14px; }
+  .contact-links a{ text-decoration:none; color: var(--text-muted); border-bottom:1px solid var(--line); padding-bottom:4px; transition: all .2s ease; }
+  .contact-links a:hover{ color: var(--ember-soft); border-color: var(--ember-dim); }
+
+  footer{
+    padding: 32px 48px; border-top: 1px solid var(--line);
+    display:flex; justify-content:space-between; align-items:center;
+    font-family:'IBM Plex Mono', monospace; font-size:11px; color: var(--text-muted);
+  }
+
+  @media (max-width: 800px){
+    nav{ padding: 18px 24px; }
+    nav ul{ display:none; }
+    .hero{ padding: 0 24px; }
+    section{ padding: 80px 24px; }
+    .about-grid{ grid-template-columns: 1fr; }
+    .project{ grid-template-columns: 1fr; gap:8px; }
+    .project .go{ display:none; }
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    html{ scroll-behavior: auto; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">THE<span>.</span>HELL</div>
+  <ul>
+    <li><a href="#about">About</a></li>
+    <li><a href="#stack">Stack</a></li>
+    <li><a href="#work">Work</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<section class="hero">
+  <canvas id="scene-canvas"></canvas>
+  <div class="hero-content">
+    <p class="eyebrow">Software Engineer</p>
+    <h1>Welcome<br>to <span class="fade">the</span> Hell</h1>
+    <p class="lede">I build things that break in production, then fix them at 2am and call it a personality trait. Full-stack, systems-minded, allergic to unnecessary complexity.</p>
+    <div class="hero-actions">
+      <a href="#work" class="btn btn-primary">See the work</a>
+      <a href="#contact" class="btn btn-ghost">Get in touch</a>
+    </div>
+  </div>
+  <div class="scroll-cue"><span class="line"></span> SCROLL</div>
+</section>
+
+<section id="about">
+  <div class="section-head">
+    <span class="section-num">01</span>
+    <h2 class="section-title">About</h2>
+    <div class="section-rule"></div>
+  </div>
+  <div class="about-grid">
+    <div>
+      <p>I'm a software engineer who's spent the better part of a decade turning vague requirements into <strong>things that actually run</strong>. I like systems with sharp edges — the kind where a bad decision at 10am becomes an incident at 4pm — because that's where the real engineering happens.</p>
+      <p>Most of my time lives at the intersection of <strong>backend architecture</strong>, <strong>developer tooling</strong>, and <strong>the part of the codebase nobody wants to touch</strong>. I've shipped things that scaled and things that didn't, and I've learned more from the second category.</p>
+      <p>Outside of work: mechanical keyboards, over-engineered home automation, and an ongoing argument with my terminal's prompt config.</p>
+    </div>
+    <div class="stat-block">
+      <div class="stat"><div class="n">8+</div><div class="l">Years shipping software</div></div>
+      <div class="stat"><div class="n">40+</div><div class="l">Production incidents survived</div></div>
+      <div class="stat"><div class="n">1</div><div class="l">Personality, mostly caffeine</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="stack">
+  <div class="section-head">
+    <span class="section-num">02</span>
+    <h2 class="section-title">Stack</h2>
+    <div class="section-rule"></div>
+  </div>
+  <div class="stack-grid">
+    <span class="tag">TypeScript</span>
+    <span class="tag">Python</span>
+    <span class="tag">Go</span>
+    <span class="tag">React</span>
+    <span class="tag">Node.js</span>
+    <span class="tag">PostgreSQL</span>
+    <span class="tag">Redis</span>
+    <span class="tag">Docker</span>
+    <span class="tag">Kubernetes</span>
+    <span class="tag">AWS</span>
+    <span class="tag">GraphQL</span>
+    <span class="tag">Terraform</span>
+  </div>
+</section>
+
+<section id="work">
+  <div class="section-head">
+    <span class="section-num">03</span>
+    <h2 class="section-title">Selected Work</h2>
+    <div class="section-rule"></div>
+  </div>
+  <div class="project-list">
+    <div class="project">
+      <span class="idx">01</span>
+      <div><h3>Project One</h3><p>Replace with a short description — what it does, what problem it solves, and the stack behind it.</p></div>
+      <span class="go">VIEW →</span>
+    </div>
+    <div class="project">
+      <span class="idx">02</span>
+      <div><h3>Project Two</h3><p>Replace with a short description — what it does, what problem it solves, and the stack behind it.</p></div>
+      <span class="go">VIEW →</span>
+    </div>
+    <div class="project">
+      <span class="idx">03</span>
+      <div><h3>Project Three</h3><p>Replace with a short description — what it does, what problem it solves, and the stack behind it.</p></div>
+      <span class="go">VIEW →</span>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="section-head">
+    <span class="section-num">04</span>
+    <h2 class="section-title">Contact</h2>
+    <div class="section-rule"></div>
+  </div>
+  <div class="contact-wrap">
+    <h2>Got something worth building? <span style="color:var(--ember)">Let's talk.</span></h2>
+    <div class="contact-links">
+      <a href="mailto:you@example.com">you@example.com</a>
+      <a href="https://github.com/yourhandle" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://linkedin.com/in/yourhandle" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://twitter.com/yourhandle" target="_blank" rel="noopener">Twitter / X</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span>© 2026 The Hell. All rights reserved.</span>
+  <span>Built with three.js</span>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(function(){
+  const canvas = document.getElementById('scene-canvas');
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.1, 100);
+  camera.position.set(0, 0, 6.5);
+
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  renderer.setSize(window.innerWidth, window.innerHeight);
+
+  // ---- Simplex-ish noise (classic Perlin, GLSL) ----
+  const noiseGLSL = `
+    vec3 mod289(vec3 x){ return x - floor(x * (1.0/289.0)) * 289.0; }
+    vec4 mod289(vec4 x){ return x - floor(x * (1.0/289.0)) * 289.0; }
+    vec4 permute(vec4 x){ return mod289(((x*34.0)+1.0)*x); }
+    vec4 taylorInvSqrt(vec4 r){ return 1.79284291400159 - 0.85373472095314 * r; }
+    float snoise(vec3 v){
+      const vec2 C = vec2(1.0/6.0, 1.0/3.0);
+      const vec4 D = vec4(0.0, 0.5, 1.0, 2.0);
+      vec3 i  = floor(v + dot(v, C.yyy));
+      vec3 x0 = v - i + dot(i, C.xxx);
+      vec3 g = step(x0.yzx, x0.xyz);
+      vec3 l = 1.0 - g;
+      vec3 i1 = min(g.xyz, l.zxy);
+      vec3 i2 = max(g.xyz, l.zxy);
+      vec3 x1 = x0 - i1 + C.xxx;
+      vec3 x2 = x0 - i2 + C.yyy;
+      vec3 x3 = x0 - D.yyy;
+      i = mod289(i);
+      vec4 p = permute( permute( permute(
+                i.z + vec4(0.0, i1.z, i2.z, 1.0))
+              + i.y + vec4(0.0, i1.y, i2.y, 1.0))
+              + i.x + vec4(0.0, i1.x, i2.x, 1.0));
+      float n_ = 0.142857142857;
+      vec3 ns = n_ * D.wyz - D.xzx;
+      vec4 j = p - 49.0 * floor(p * ns.z * ns.z);
+      vec4 x_ = floor(j * ns.z);
+      vec4 y_ = floor(j - 7.0 * x_);
+      vec4 x = x_ *ns.x + ns.yyyy;
+      vec4 y = y_ *ns.x + ns.yyyy;
+      vec4 h = 1.0 - abs(x) - abs(y);
+      vec4 b0 = vec4(x.xy, y.xy);
+      vec4 b1 = vec4(x.zw, y.zw);
+      vec4 s0 = floor(b0)*2.0 + 1.0;
+      vec4 s1 = floor(b1)*2.0 + 1.0;
+      vec4 sh = -step(h, vec4(0.0));
+      vec4 a0 = b0.xzyw + s0.xzyw*sh.xxyy;
+      vec4 a1 = b1.xzyw + s1.xzyw*sh.zzww;
+      vec3 p0 = vec3(a0.xy, h.x);
+      vec3 p1 = vec3(a0.zw, h.y);
+      vec3 p2 = vec3(a1.xy, h.z);
+      vec3 p3 = vec3(a1.zw, h.w);
+      vec4 norm = taylorInvSqrt(vec4(dot(p0,p0), dot(p1,p1), dot(p2,p2), dot(p3,p3)));
+      p0 *= norm.x; p1 *= norm.y; p2 *= norm.z; p3 *= norm.w;
+      vec4 m = max(0.6 - vec4(dot(x0,x0), dot(x1,x1), dot(x2,x2), dot(x3,x3)), 0.0);
+      m = m * m;
+      return 42.0 * dot(m*m, vec4(dot(p0,x0), dot(p1,x1), dot(p2,x2), dot(p3,x3)));
+    }
+  `;
+
+  const uniforms = {
+    uTime: { value: 0 },
+    uIntensity: { value: 0.35 },
+    uColorCore: { value: new THREE.Color(0x2a0e08) },
+    uColorGlow: { value: new THREE.Color(0xff5a36) },
+    uColorHot: { value: new THREE.Color(0xffb98a) }
+  };
+
+  const vertexShader = `
+    ${noiseGLSL}
+    uniform float uTime;
+    uniform float uIntensity;
+    varying float vNoise;
+    varying vec3 vNormal;
+    varying vec3 vPos;
+    void main(){
+      vNormal = normal;
+      float n = snoise(position * 1.4 + vec3(0.0, 0.0, uTime * 0.25));
+      float n2 = snoise(position * 3.0 - vec3(0.0, uTime * 0.15, 0.0));
+      float displacement = n * uIntensity + n2 * uIntensity * 0.3;
+      vNoise = displacement;
+      vec3 newPosition = position + normal * displacement;
+      vPos = newPosition;
+      gl_Position = projectionMatrix * modelViewMatrix * vec4(newPosition, 1.0);
+    }
+  `;
+
+  const fragmentShader = `
+    uniform vec3 uColorCore;
+    uniform vec3 uColorGlow;
+    uniform vec3 uColorHot;
+    varying float vNoise;
+    varying vec3 vNormal;
+    varying vec3 vPos;
+    void main(){
+      float fresnel = pow(1.0 - abs(normalize(vNormal).z), 2.2);
+      float heat = smoothstep(-0.15, 0.35, vNoise);
+      vec3 base = mix(uColorCore, uColorGlow, heat);
+      vec3 color = mix(base, uColorHot, fresnel * heat * 1.4);
+      color += uColorGlow * fresnel * 0.25;
+      gl_FragColor = vec4(color, 1.0);
+    }
+  `;
+
+  const geometry = new THREE.IcosahedronGeometry(1.7, 6);
+  const material = new THREE.ShaderMaterial({
+    uniforms, vertexShader, fragmentShader
+  });
+  const sphere = new THREE.Mesh(geometry, material);
+  sphere.position.set(1.1, 0, 0);
+  scene.add(sphere);
+
+  // Faint ambient particles
+  const particleCount = 120;
+  const particleGeo = new THREE.BufferGeometry();
+  const positions = new Float32Array(particleCount * 3);
+  for (let i = 0; i < particleCount; i++){
+    positions[i*3] = (Math.random() - 0.5) * 14;
+    positions[i*3+1] = (Math.random() - 0.5) * 8;
+    positions[i*3+2] = (Math.random() - 0.5) * 6 - 2;
+  }
+  particleGeo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+  const particleMat = new THREE.PointsMaterial({ color: 0x6a3a2a, size: 0.02, transparent: true, opacity: 0.5 });
+  const particles = new THREE.Points(particleGeo, particleMat);
+  scene.add(particles);
+
+  let mouseX = 0, mouseY = 0;
+  window.addEventListener('mousemove', (e) => {
+    mouseX = (e.clientX / window.innerWidth - 0.5);
+    mouseY = (e.clientY / window.innerHeight - 0.5);
+  });
+
+  window.addEventListener('resize', () => {
+    camera.aspect = window.innerWidth / window.innerHeight;
+    camera.updateProjectionMatrix();
+    renderer.setSize(window.innerWidth, window.innerHeight);
+  });
+
+  const clock = new THREE.Clock();
+
+  function animate(){
+    requestAnimationFrame(animate);
+    const t = clock.getElapsedTime();
+    uniforms.uTime.value = t;
+
+    if (!reduceMotion){
+      sphere.rotation.y = t * 0.12;
+      sphere.rotation.x = Math.sin(t * 0.08) * 0.15;
+      camera.position.x += (mouseX * 1.2 - camera.position.x) * 0.03;
+      camera.position.y += (-mouseY * 0.8 - camera.position.y) * 0.03;
+      camera.lookAt(sphere.position);
+      particles.rotation.y = t * 0.02;
+    }
+
+    renderer.render(scene, camera);
+  }
+  animate();
+})();
+</script>
+
+</body>
+</html>
