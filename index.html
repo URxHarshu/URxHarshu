@@ -6,17 +6,17 @@
 <title>Welcome to The Hell — Software Engineer</title>
 <meta name="description" content="Personal portfolio — software engineer." />
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800;900&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
   :root{
-    --bg: #0b0b0d;
-    --bg-panel: #131116;
-    --ember: #ff5a36;
-    --ember-soft: #ff8a5c;
-    --ember-dim: #5a2416;
-    --text: #ece7e2;
-    --text-muted: #857f88;
-    --line: #232025;
+    --bg: #08080b;
+    --bg-panel: #121016;
+    --ember: #e8451c;
+    --ember-soft: #ff7a4a;
+    --ember-dim: #5c1c0c;
+    --text: #ece7de;
+    --text-muted: #86808f;
+    --line: #211f2b;
     --radius: 2px;
   }
   *{ box-sizing: border-box; }
@@ -73,15 +73,14 @@
   }
   .eyebrow::before{ content: "// "; color: var(--ember-dim); }
   h1{
-    font-family: 'Space Grotesk', sans-serif;
+    font-family: 'Playfair Display', serif;
     font-weight: 700;
-    font-size: clamp(2.6rem, 6vw, 4.6rem);
-    line-height: 1.02;
-    letter-spacing: -0.02em;
+    font-size: clamp(2.8rem, 6vw, 5rem);
+    line-height: 1.05;
+    letter-spacing: -0.01em;
     margin: 0 0 24px 0;
-    text-transform: uppercase;
   }
-  h1 .fade{ color: var(--text-muted); }
+  h1 .fade{ color: var(--text-muted); font-style: italic; font-weight: 600; }
   .hero p.lede{
     font-size: 1.05rem;
     line-height: 1.6;
@@ -118,8 +117,8 @@
   .section-head{ display:flex; align-items:baseline; gap:16px; margin-bottom: 56px; }
   .section-num{ font-family:'IBM Plex Mono', monospace; color: var(--ember-dim); font-size:13px; }
   .section-title{
-    font-family:'Space Grotesk', sans-serif; font-size: 1.9rem; font-weight:600;
-    letter-spacing: -0.01em; margin:0; text-transform: uppercase;
+    font-family:'Playfair Display', serif; font-size: 2rem; font-weight:600;
+    letter-spacing: -0.01em; margin:0;
   }
   .section-rule{ flex:1; height:1px; background: var(--line); }
 
@@ -129,7 +128,7 @@
   .about-grid strong{ color: var(--text); font-weight:500; }
   .stat-block{ border-left: 1px solid var(--line); padding-left: 24px; }
   .stat{ margin-bottom: 28px; }
-  .stat .n{ font-family:'Space Grotesk', sans-serif; font-size:2.2rem; color: var(--text); font-weight:600; }
+  .stat .n{ font-family:'Playfair Display', serif; font-size:2.2rem; color: var(--text); font-weight:600; }
   .stat .l{ font-family:'IBM Plex Mono', monospace; font-size:12px; color: var(--text-muted); text-transform:uppercase; letter-spacing:0.05em; }
 
   /* Stack */
@@ -144,23 +143,61 @@
   /* Projects */
   .project-list{ display:flex; flex-direction:column; }
   .project{
+    border-bottom: 1px solid var(--line);
+  }
+  .project:first-child{ border-top: 1px solid var(--line); }
+  .project-row{
     display:grid; grid-template-columns: 80px 1fr auto; gap: 24px; align-items:center;
-    padding: 28px 0; border-bottom: 1px solid var(--line);
+    padding: 28px 0;
+    cursor: pointer;
+    background: none; border: none; width: 100%; text-align: left;
+    font-family: inherit; color: inherit;
     transition: padding-left .25s ease;
   }
-  .project:hover{ padding-left: 12px; }
-  .project:first-child{ border-top: 1px solid var(--line); }
+  .project-row:hover{ padding-left: 12px; }
   .project .idx{ font-family:'IBM Plex Mono', monospace; color: var(--ember-dim); font-size: 13px; }
-  .project h3{ font-family:'Space Grotesk', sans-serif; font-size:1.3rem; margin: 0 0 6px 0; font-weight:600; }
+  .project h3{ font-family:'Playfair Display', serif; font-size:1.3rem; margin: 0 0 6px 0; font-weight:600; }
   .project p{ margin:0; color: var(--text-muted); font-size:0.92rem; max-width: 520px; }
-  .project .go{ font-family:'IBM Plex Mono', monospace; font-size:12px; color: var(--text-muted); white-space:nowrap; }
-  .project:hover .go{ color: var(--ember-soft); }
+  .project .go{ font-family:'IBM Plex Mono', monospace; font-size:12px; color: var(--text-muted); white-space:nowrap; transition: color .2s ease, transform .2s ease; }
+  .project-row:hover .go{ color: var(--ember-soft); }
+  .project.open .go{ color: var(--ember); transform: rotate(90deg); }
+  .project-detail{
+    max-height: 0; overflow: hidden;
+    transition: max-height .3s ease, padding .3s ease;
+    padding: 0 0 0 104px;
+  }
+  .project.open .project-detail{ max-height: 200px; padding: 0 0 28px 104px; }
+  .project-detail .tech{ display:flex; gap:10px; flex-wrap:wrap; margin-bottom:16px; }
+  .project-detail .tech span{
+    font-family:'IBM Plex Mono', monospace; font-size:11px; color: var(--ember-soft);
+    border: 1px solid var(--ember-dim); padding: 4px 10px; border-radius: var(--radius);
+  }
+  .project-detail .detail-links{ display:flex; gap:20px; }
+  .project-detail .detail-links a{
+    font-family:'IBM Plex Mono', monospace; font-size:12px; text-decoration:none;
+    color: var(--text-muted); border-bottom: 1px solid var(--line); padding-bottom:2px;
+  }
+  .project-detail .detail-links a:hover{ color: var(--ember-soft); border-color: var(--ember-dim); }
+  @media (max-width: 800px){
+    .project-detail{ padding-left: 0; }
+    .project.open .project-detail{ padding-left: 0; }
+  }
+
+  /* Copy email button */
+  .copy-btn{
+    font-family:'IBM Plex Mono', monospace; font-size:14px;
+    background:none; border: none; color: var(--text-muted);
+    border-bottom:1px solid var(--line); padding-bottom:4px; cursor:pointer;
+    transition: all .2s ease;
+  }
+  .copy-btn:hover{ color: var(--ember-soft); border-color: var(--ember-dim); }
+  .copy-btn.copied{ color: var(--ember); border-color: var(--ember); }
 
   /* Contact */
   .contact-wrap{ text-align:left; }
   .contact-wrap h2{
-    font-family:'Space Grotesk', sans-serif; font-size: clamp(2rem, 5vw, 3.2rem);
-    text-transform:uppercase; line-height:1.1; max-width:720px; margin: 0 0 32px 0;
+    font-family:'Playfair Display', serif; font-size: clamp(2rem, 5vw, 3.2rem);
+    line-height:1.15; max-width:720px; margin: 0 0 32px 0;
   }
   .contact-links{ display:flex; gap:32px; flex-wrap:wrap; font-family:'IBM Plex Mono', monospace; font-size:14px; }
   .contact-links a{ text-decoration:none; color: var(--text-muted); border-bottom:1px solid var(--line); padding-bottom:4px; transition: all .2s ease; }
@@ -185,9 +222,25 @@
   @media (prefers-reduced-motion: reduce){
     html{ scroll-behavior: auto; }
   }
+
+  /* Ambient full-page 3D background */
+  #ambient-canvas{
+    position: fixed; inset: 0; width: 100%; height: 100%;
+    z-index: -1; pointer-events: none;
+  }
+
+  /* Footer 3D shard */
+  footer{ position: relative; }
+  .footer-left{ display:flex; flex-direction:column; gap:4px; }
+  #footer-canvas{
+    width: 84px; height: 84px;
+    display:block;
+  }
 </style>
 </head>
 <body>
+
+<canvas id="ambient-canvas"></canvas>
 
 <nav>
   <div class="logo">THE<span>.</span>HELL</div>
@@ -262,20 +315,47 @@
     <div class="section-rule"></div>
   </div>
   <div class="project-list">
-    <div class="project">
-      <span class="idx">01</span>
-      <div><h3>Project One</h3><p>Replace with a short description — what it does, what problem it solves, and the stack behind it.</p></div>
-      <span class="go">VIEW →</span>
+    <div class="project" data-project="1">
+      <button class="project-row" type="button">
+        <span class="idx">01</span>
+        <div><h3>Project One</h3><p>Replace with a short description — what it does, what problem it solves, and the stack behind it.</p></div>
+        <span class="go">DETAILS →</span>
+      </button>
+      <div class="project-detail">
+        <div class="tech"><span>Add tech #1</span><span>Add tech #2</span><span>Add tech #3</span></div>
+        <div class="detail-links">
+          <a href="#" onclick="return false;">Live Demo (add link)</a>
+          <a href="#" onclick="return false;">Source Code (add link)</a>
+        </div>
+      </div>
     </div>
-    <div class="project">
-      <span class="idx">02</span>
-      <div><h3>Project Two</h3><p>Replace with a short description — what it does, what problem it solves, and the stack behind it.</p></div>
-      <span class="go">VIEW →</span>
+    <div class="project" data-project="2">
+      <button class="project-row" type="button">
+        <span class="idx">02</span>
+        <div><h3>Project Two</h3><p>Replace with a short description — what it does, what problem it solves, and the stack behind it.</p></div>
+        <span class="go">DETAILS →</span>
+      </button>
+      <div class="project-detail">
+        <div class="tech"><span>Add tech #1</span><span>Add tech #2</span><span>Add tech #3</span></div>
+        <div class="detail-links">
+          <a href="#" onclick="return false;">Live Demo (add link)</a>
+          <a href="#" onclick="return false;">Source Code (add link)</a>
+        </div>
+      </div>
     </div>
-    <div class="project">
-      <span class="idx">03</span>
-      <div><h3>Project Three</h3><p>Replace with a short description — what it does, what problem it solves, and the stack behind it.</p></div>
-      <span class="go">VIEW →</span>
+    <div class="project" data-project="3">
+      <button class="project-row" type="button">
+        <span class="idx">03</span>
+        <div><h3>Project Three</h3><p>Replace with a short description — what it does, what problem it solves, and the stack behind it.</p></div>
+        <span class="go">DETAILS →</span>
+      </button>
+      <div class="project-detail">
+        <div class="tech"><span>Add tech #1</span><span>Add tech #2</span><span>Add tech #3</span></div>
+        <div class="detail-links">
+          <a href="#" onclick="return false;">Live Demo (add link)</a>
+          <a href="#" onclick="return false;">Source Code (add link)</a>
+        </div>
+      </div>
     </div>
   </div>
 </section>
@@ -290,6 +370,7 @@
     <h2>Got something worth building? <span style="color:var(--ember)">Let's talk.</span></h2>
     <div class="contact-links">
       <a href="mailto:you@example.com">you@example.com</a>
+      <button class="copy-btn" id="copy-email-btn" type="button" data-email="you@example.com">COPY EMAIL</button>
       <a href="https://github.com/yourhandle" target="_blank" rel="noopener">GitHub</a>
       <a href="https://linkedin.com/in/yourhandle" target="_blank" rel="noopener">LinkedIn</a>
       <a href="https://twitter.com/yourhandle" target="_blank" rel="noopener">Twitter / X</a>
@@ -298,8 +379,11 @@
 </section>
 
 <footer>
-  <span>© 2026 The Hell. All rights reserved.</span>
-  <span>Built with three.js</span>
+  <div class="footer-left">
+    <span>© 2026 The Hell. All rights reserved.</span>
+    <span>Built with three.js</span>
+  </div>
+  <canvas id="footer-canvas"></canvas>
 </footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -369,9 +453,9 @@
   const uniforms = {
     uTime: { value: 0 },
     uIntensity: { value: 0.35 },
-    uColorCore: { value: new THREE.Color(0x2a0e08) },
-    uColorGlow: { value: new THREE.Color(0xff5a36) },
-    uColorHot: { value: new THREE.Color(0xffb98a) }
+    uColorCore: { value: new THREE.Color(0x2a0c04) },
+    uColorGlow: { value: new THREE.Color(0xe8451c) },
+    uColorHot: { value: new THREE.Color(0xff9a6a) }
   };
 
   const vertexShader = `
@@ -428,7 +512,7 @@
     positions[i*3+2] = (Math.random() - 0.5) * 6 - 2;
   }
   particleGeo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
-  const particleMat = new THREE.PointsMaterial({ color: 0x6a3a2a, size: 0.02, transparent: true, opacity: 0.5 });
+  const particleMat = new THREE.PointsMaterial({ color: 0x8a3020, size: 0.02, transparent: true, opacity: 0.5 });
   const particles = new THREE.Points(particleGeo, particleMat);
   scene.add(particles);
 
@@ -460,6 +544,151 @@
       particles.rotation.y = t * 0.02;
     }
 
+    renderer.render(scene, camera);
+  }
+  animate();
+})();
+</script>
+
+<script>
+(function(){
+  // Toggle project details open/closed
+  document.querySelectorAll('.project-row').forEach(function(row){
+    row.addEventListener('click', function(){
+      const project = row.closest('.project');
+      const wasOpen = project.classList.contains('open');
+      document.querySelectorAll('.project.open').forEach(function(p){ p.classList.remove('open'); });
+      if (!wasOpen) project.classList.add('open');
+    });
+  });
+
+  // Copy email to clipboard with feedback
+  const copyBtn = document.getElementById('copy-email-btn');
+  if (copyBtn){
+    copyBtn.addEventListener('click', function(){
+      const email = copyBtn.getAttribute('data-email');
+      const done = function(){
+        copyBtn.textContent = 'COPIED ✓';
+        copyBtn.classList.add('copied');
+        setTimeout(function(){
+          copyBtn.textContent = 'COPY EMAIL';
+          copyBtn.classList.remove('copied');
+        }, 1800);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(email).then(done).catch(done);
+      } else {
+        const temp = document.createElement('textarea');
+        temp.value = email;
+        document.body.appendChild(temp);
+        temp.select();
+        document.execCommand('copy');
+        document.body.removeChild(temp);
+        done();
+      }
+    });
+  }
+})();
+</script>
+
+<script>
+// ---- Ambient full-page ember particles ----
+(function(){
+  const canvas = document.getElementById('ambient-canvas');
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduceMotion) return;
+
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(50, window.innerWidth / window.innerHeight, 0.1, 50);
+  camera.position.z = 10;
+
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  renderer.setSize(window.innerWidth, window.innerHeight);
+
+  const COUNT = 90;
+  const geo = new THREE.BufferGeometry();
+  const positions = new Float32Array(COUNT * 3);
+  const speeds = new Float32Array(COUNT);
+  const sway = new Float32Array(COUNT);
+
+  for (let i = 0; i < COUNT; i++){
+    positions[i*3]   = (Math.random() - 0.5) * 18;
+    positions[i*3+1] = (Math.random() - 0.5) * 16;
+    positions[i*3+2] = (Math.random() - 0.5) * 10;
+    speeds[i] = 0.15 + Math.random() * 0.35;
+    sway[i] = Math.random() * Math.PI * 2;
+  }
+  geo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+
+  const mat = new THREE.PointsMaterial({
+    color: 0xe8451c,
+    size: 0.045,
+    transparent: true,
+    opacity: 0.55,
+    sizeAttenuation: true
+  });
+  const points = new THREE.Points(geo, mat);
+  scene.add(points);
+
+  window.addEventListener('resize', () => {
+    camera.aspect = window.innerWidth / window.innerHeight;
+    camera.updateProjectionMatrix();
+    renderer.setSize(window.innerWidth, window.innerHeight);
+  });
+
+  const clock = new THREE.Clock();
+  function animate(){
+    requestAnimationFrame(animate);
+    const t = clock.getElapsedTime();
+    const pos = geo.attributes.position.array;
+    for (let i = 0; i < COUNT; i++){
+      pos[i*3+1] += speeds[i] * 0.01;
+      pos[i*3] += Math.sin(t * 0.5 + sway[i]) * 0.002;
+      if (pos[i*3+1] > 8){
+        pos[i*3+1] = -8;
+        pos[i*3] = (Math.random() - 0.5) * 18;
+      }
+    }
+    geo.attributes.position.needsUpdate = true;
+    renderer.render(scene, camera);
+  }
+  animate();
+})();
+
+// ---- Footer rotating ember shard ----
+(function(){
+  const canvas = document.getElementById('footer-canvas');
+  if (!canvas) return;
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  const size = 84;
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(40, 1, 0.1, 10);
+  camera.position.z = 3.2;
+
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  renderer.setSize(size, size, false);
+
+  const geo = new THREE.IcosahedronGeometry(1, 0);
+  const wireMat = new THREE.MeshBasicMaterial({ color: 0xe8451c, wireframe: true, transparent: true, opacity: 0.85 });
+  const shard = new THREE.Mesh(geo, wireMat);
+  scene.add(shard);
+
+  const innerMat = new THREE.MeshBasicMaterial({ color: 0x2a0c04, transparent: true, opacity: 0.4 });
+  const innerShard = new THREE.Mesh(geo.clone(), innerMat);
+  innerShard.scale.set(0.98, 0.98, 0.98);
+  scene.add(innerShard);
+
+  function animate(){
+    requestAnimationFrame(animate);
+    if (!reduceMotion){
+      shard.rotation.x += 0.006;
+      shard.rotation.y += 0.009;
+      innerShard.rotation.x = shard.rotation.x;
+      innerShard.rotation.y = shard.rotation.y;
+    }
     renderer.render(scene, camera);
   }
   animate();
